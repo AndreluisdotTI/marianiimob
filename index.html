@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mariani Imob – Gestão Inteligente · Valparaíso de Goiás</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* Brand palette extracted from logo */
+      --navy:        #1E3A6F;
+      --navy-deep:   #16294F;
+      --navy-mid:    #284C8C;
+      --teal:        #2BA8B5;
+      --teal-light:  #4FC3CE;
+      --teal-soft:   #E6F4F6;
+      --silver:      #B8C0C5;
+      --silver-light:#D8DDE1;
+      --white:       #FFFFFF;
+      --off-white:   #F5F7FA;
+      --ink:         #14213D;
+      --muted:       #6B7A92;
+      --line:        #E2E7EF;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ------------ NAV ------------ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 18px 48px;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+      background: rgba(255,255,255,0);
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,.95);
+      backdrop-filter: saturate(140%) blur(12px);
+      padding: 12px 48px;
+      box-shadow: 0 6px 28px rgba(20,33,61,.08);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+    nav.transparent .brand img { filter: brightness(0) invert(1); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.3rem; letter-spacing: .02em;
+      color: var(--navy);
+    }
+    .brand-sub {
+      font-size: .66rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--teal); font-weight: 600; margin-top: 4px;
+    }
+    nav.transparent .brand-name { color: var(--white); }
+    nav.transparent .brand-sub { color: var(--teal-light); }
+
+    .nav-links { display: flex; gap: 8px; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--ink); text-decoration: none;
+      font-size: .85rem; font-weight: 500;
+      padding: 10px 14px; border-radius: 999px;
+      transition: color .25s, background .25s;
+    }
+    nav.transparent .nav-links a { color: rgba(255,255,255,.92); }
+    .nav-links a:hover { color: var(--teal); }
+    nav.transparent .nav-links a:hover { color: var(--white); background: rgba(255,255,255,.12); }
+    .nav-cta {
+      background: var(--teal) !important; color: var(--white) !important;
+      padding: 11px 22px !important; font-weight: 600 !important;
+      box-shadow: 0 6px 18px rgba(43,168,181,.35);
+    }
+    .nav-cta:hover { background: var(--navy) !important; color: var(--white) !important; box-shadow: 0 8px 22px rgba(30,58,111,.4); }
+
+    .mobile-toggle {
+      display: none; background: transparent; border: none; cursor: pointer;
+      width: 42px; height: 42px; flex-direction: column; gap: 5px;
+      align-items: center; justify-content: center;
+    }
+    .mobile-toggle span { width: 22px; height: 2px; background: var(--ink); transition: .3s; }
+    nav.transparent .mobile-toggle span { background: var(--white); }
+    .mobile-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-toggle.open span:nth-child(2) { opacity: 0; }
+    .mobile-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ------------ HERO ------------ */
+    .hero {
+      min-height: 100vh; position: relative; display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(43,168,181,.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(43,168,181,.12) 0%, transparent 50%),
+        linear-gradient(135deg, #16294F 0%, #1E3A6F 55%, #284C8C 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1320px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px; border-radius: 999px;
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: #fff; margin-bottom: 26px; font-weight: 500;
+      animation: fadeUp .8s ease .15s both;
+    }
+    .hero-tag::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal-light); box-shadow: 0 0 0 4px rgba(79,195,206,.25);
+    }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -.02em;
+      color: var(--white); margin-bottom: 24px;
+      animation: fadeUp .8s ease .3s both;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--teal-light), #B8E6EB);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-style: italic; font-weight: 700;
+    }
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,.78);
+      line-height: 1.7; max-width: 540px; margin-bottom: 38px;
+      animation: fadeUp .8s ease .45s both;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .8s ease .6s both; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 30px; border-radius: 999px;
+      font-size: .9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      font-family: inherit; transition: transform .25s, background .25s, color .25s, box-shadow .25s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--teal); color: var(--white); box-shadow: 0 10px 24px rgba(43,168,181,.4); }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(43,168,181,.5); }
+    .btn-ghost { background: rgba(255,255,255,.08); color: var(--white); border: 1px solid rgba(255,255,255,.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+    .btn-dark { background: var(--navy); color: var(--white); box-shadow: 0 10px 24px rgba(30,58,111,.25); }
+    .btn-dark:hover { background: var(--navy-mid); transform: translateY(-2px); }
+    .btn .arrow { transition: transform .25s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    .hero-visual {
+      position: relative; aspect-ratio: 4/5; max-width: 460px; justify-self: end; width: 100%;
+      animation: fadeUp .9s ease .5s both;
+    }
+    .hero-visual .photo {
+      position: absolute; inset: 0;
+      background: url('assets/hero.png') center/cover no-repeat;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.4);
+    }
+    .hero-visual .ring {
+      position: absolute; inset: -18px; border: 1px solid rgba(79,195,206,.4);
+      border-radius: 28px; pointer-events: none;
+    }
+    .hero-visual .badge-card {
+      position: absolute; bottom: 22px; left: -28px;
+      background: var(--white); padding: 16px 20px;
+      border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .badge-card .ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 1.1rem;
+    }
+    .badge-card .meta { display: flex; flex-direction: column; }
+    .badge-card .meta b { font-size: .95rem; color: var(--navy); font-weight: 700; }
+    .badge-card .meta span { font-size: .72rem; color: var(--muted); }
+    .hero-visual .float-card {
+      position: absolute; top: 28px; right: -22px;
+      background: var(--white); padding: 14px 18px; border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22); display: flex; align-items: center; gap: 10px;
+    }
+    .float-card .dot { width: 10px; height: 10px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+    .float-card span { font-size: .8rem; font-weight: 600; color: var(--ink); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ------------ STATS ------------ */
+    .stats {
+      background: var(--white); padding: 28px 48px; margin: -50px auto 0;
+      max-width: 1280px; position: relative; z-index: 5;
+      border-radius: 20px; box-shadow: 0 20px 60px rgba(20,33,61,.1);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .stat {
+      padding: 22px 18px; text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      display: block; line-height: 1;
+    }
+    .stat-label { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; display: block; font-weight: 500; }
+
+    /* ------------ SECTIONS ------------ */
+    section { padding: 110px 48px; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px; font-weight: 600;
+    }
+    .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--teal); border-radius: 2px; }
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 700; line-height: 1.12; letter-spacing: -.02em;
+      color: var(--navy); max-width: 800px;
+    }
+    .section-title .accent { color: var(--teal); font-style: italic; }
+    .section-sub { color: var(--muted); margin-top: 14px; max-width: 600px; font-size: 1rem; }
+
+    /* ------------ IMÓVEIS ------------ */
+    #imoveis { background: var(--off-white); }
+    .imoveis-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
+    }
+    .filter-tabs {
+      display: flex; gap: 4px; background: var(--white);
+      padding: 5px; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(20,33,61,.06);
+    }
+    .filter-tab {
+      padding: 10px 22px; font-size: .82rem; font-weight: 600;
+      cursor: pointer; border: none; background: transparent;
+      color: var(--muted); transition: all .25s;
+      font-family: inherit; border-radius: 999px;
+    }
+    .filter-tab.active { background: var(--navy); color: var(--white); box-shadow: 0 6px 14px rgba(30,58,111,.25); }
+    .filter-tab:not(.active):hover { color: var(--navy); }
+
+    .imoveis-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--white); overflow: hidden; border-radius: 18px;
+      transition: transform .35s, box-shadow .35s;
+      cursor: pointer; display: flex; flex-direction: column; position: relative;
+      box-shadow: 0 4px 14px rgba(20,33,61,.06);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(20,33,61,.15); }
+    .card-img { aspect-ratio: 4/3; overflow: hidden; position: relative; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s; }
+    .card:hover .card-img img { transform: scale(1.07); }
+    .card-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--navy); color: var(--white);
+      font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; font-weight: 600; z-index: 2;
+    }
+    .card-badge.locacao { background: var(--teal); }
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(22,41,79,.85), rgba(22,41,79,0) 40%);
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 16px; opacity: 0; transition: opacity .3s; z-index: 1;
+    }
+    .card:hover .card-overlay { opacity: 1; }
+    .card-view-btn {
+      background: var(--white); color: var(--navy);
+      padding: 10px 18px; font-size: .78rem; font-weight: 600;
+      border-radius: 999px; border: none; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .card-body { padding: 22px 22px 24px; }
+    .card-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 4px; line-height: 1.15;
+    }
+    .card-price small { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .card-title { font-size: .92rem; color: var(--ink); line-height: 1.5; margin-bottom: 18px; font-weight: 500; }
+    .card-features {
+      display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px;
+    }
+    .feat {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--off-white); padding: 6px 12px; border-radius: 999px;
+      font-size: .78rem; color: var(--muted); font-weight: 500;
+    }
+    .feat strong { color: var(--navy); font-weight: 700; }
+
+    .imoveis-cta { text-align: center; margin-top: 48px; }
+
+    /* ------------ MODAL ------------ */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(20,33,61,.7);
+      z-index: 500; display: flex; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none;
+      transition: opacity .3s; backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white); max-width: 960px; width: 100%;
+      max-height: 92vh; overflow-y: auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      transform: translateY(30px) scale(.97); transition: transform .35s;
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-gallery { position: relative; min-height: 460px; }
+    .modal-gallery img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-gallery-badge {
+      position: absolute; top: 18px; left: 18px;
+      background: var(--navy); color: var(--white);
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; font-weight: 600;
+    }
+    .modal-gallery-badge.locacao { background: var(--teal); }
+    .modal-body { padding: 40px 38px; display: flex; flex-direction: column; }
+    .modal-location { font-size: .78rem; color: var(--teal); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+    .modal-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 6px; }
+    .modal-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.1rem; font-weight: 800; color: var(--teal); margin-bottom: 22px; }
+    .modal-price small { font-size: .85rem; color: var(--muted); font-weight: 500; }
+    .modal-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .modal-feat { background: var(--off-white); padding: 14px 16px; border-radius: 12px; }
+    .modal-feat span { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; font-weight: 600; }
+    .modal-feat strong { font-size: 1rem; color: var(--navy); font-weight: 700; }
+    .modal-desc { font-size: .92rem; line-height: 1.75; color: var(--muted); margin-bottom: 28px; }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-wa { background: #25D366; color: var(--white); padding: 14px 24px; font-size: .85rem; font-weight: 600; text-decoration: none; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: background .3s; }
+    .modal-wa:hover { background: #1fbd5b; }
+    .modal-contact { border: 1.5px solid var(--navy); color: var(--navy); padding: 14px 24px; font-size: .85rem; font-weight: 600; text-decoration: none; border-radius: 999px; transition: all .3s; }
+    .modal-contact:hover { background: var(--navy); color: var(--white); }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 38px; height: 38px; background: rgba(20,33,61,.85); color: var(--white);
+      border: none; border-radius: 50%; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; z-index: 10;
+      transition: background .3s, transform .3s;
+    }
+    .modal-close:hover { background: var(--teal); transform: rotate(90deg); }
+
+    /* ------------ SOBRE ------------ */
+    #sobre {
+      background: var(--white);
+    }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: center;
+    }
+    .sobre-img-wrap { position: relative; aspect-ratio: 4/5; }
+    .sobre-img-wrap .main-img {
+      position: absolute; inset: 0; border-radius: 24px;
+      background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=85') center/cover;
+      box-shadow: 0 24px 60px rgba(20,33,61,.18);
+    }
+    .sobre-img-wrap .accent-card {
+      position: absolute; bottom: -28px; right: -28px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      padding: 26px 28px; border-radius: 18px; color: var(--white);
+      max-width: 240px; box-shadow: 0 18px 40px rgba(43,168,181,.35);
+    }
+    .accent-card .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1; }
+    .accent-card .lbl { font-size: .8rem; opacity: .9; margin-top: 6px; }
+
+    .sobre-text .section-title { margin-bottom: 20px; }
+    .sobre-text p { font-size: 1rem; line-height: 1.8; color: var(--muted); margin-bottom: 16px; }
+    .sobre-values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0 36px; }
+    .value-pill {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--off-white); padding: 14px 18px; border-radius: 14px;
+    }
+    .value-pill .vico {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      color: var(--white); font-weight: 800; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .value-pill strong { font-size: .92rem; color: var(--navy); font-weight: 700; display: block; }
+    .value-pill span { font-size: .78rem; color: var(--muted); }
+
+    /* ------------ SERVIÇOS ------------ */
+    #servicos {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy) 70%);
+      color: var(--white); position: relative; overflow: hidden;
+    }
+    #servicos::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(43,168,181,.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 0% 100%, rgba(43,168,181,.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    #servicos .container { position: relative; z-index: 2; }
+    #servicos .section-title { color: var(--white); margin-bottom: 50px; }
+    #servicos .section-title .accent { background: linear-gradient(90deg, var(--teal-light), #B8E6EB); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .servico {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      padding: 32px 28px; border-radius: 18px; transition: all .35s;
+      backdrop-filter: blur(8px);
+    }
+    .servico:hover { background: rgba(255,255,255,.08); border-color: rgba(79,195,206,.4); transform: translateY(-4px); }
+    .servico-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; color: var(--white);
+    }
+    .servico-icon svg { width: 26px; height: 26px; }
+    .servico h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .servico p { font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.65); }
+
+    /* ------------ CTA BANNER ------------ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      padding: 90px 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    }
+    .cta-banner .container { position: relative; z-index: 2; }
+    .cta-banner .section-tag { color: rgba(255,255,255,.9); justify-content: center; }
+    .cta-banner .section-tag::before { background: var(--white); }
+    .cta-banner .section-title { color: var(--white); margin: 0 auto 18px; }
+    .cta-banner p { color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.7; max-width: 540px; margin: 0 auto 32px; }
+    .cta-banner .btn-primary { background: var(--white); color: var(--navy); }
+    .cta-banner .btn-primary:hover { background: var(--ink); color: var(--white); }
+
+    /* ------------ CONTATO ------------ */
+    #contato { background: var(--off-white); }
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px;
+      margin-top: 48px;
+    }
+    .contato-info h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .contato-info > p { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+    .info-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px; background: var(--white); border-radius: 14px;
+      margin-bottom: 12px; transition: transform .25s, box-shadow .25s;
+    }
+    .info-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,33,61,.08); }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      color: var(--white); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-icon svg { width: 20px; height: 20px; }
+    .info-text strong { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .info-text span { font-size: .92rem; color: var(--ink); font-weight: 500; line-height: 1.45; display: block; }
+    .maps-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--teal); font-size: .82rem; font-weight: 600; text-decoration: none; transition: gap .25s, color .25s; }
+    .maps-link:hover { color: var(--navy); gap: 10px; }
+    .maps-link .arrow { transition: transform .25s; }
+    .maps-link:hover .arrow { transform: translateX(2px); }
+
+    /* MAP */
+    .map-wrap { margin-top: 36px; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 40px rgba(20,33,61,.12); position: relative; }
+    .map-wrap iframe { width: 100%; height: 360px; display: block; border: 0; filter: saturate(.95); }
+    .map-cta { position: absolute; left: 20px; bottom: 20px; background: var(--white); padding: 14px 18px; border-radius: 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(20,33,61,.18); text-decoration: none; transition: transform .25s; }
+    .map-cta:hover { transform: translateY(-2px); }
+    .map-cta .mc-ico { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--teal), var(--navy)); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .map-cta .mc-ico svg { width: 18px; height: 18px; }
+    .map-cta strong { display: block; color: var(--navy); font-size: .9rem; font-weight: 700; }
+    .map-cta span { color: var(--muted); font-size: .76rem; }
+    @media (max-width: 720px) { .map-wrap iframe { height: 280px; } .map-cta { left: 12px; bottom: 12px; padding: 10px 14px; } .map-cta strong { font-size: .82rem; } }
+
+    .contato-form {
+      background: var(--white); padding: 36px; border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(20,33,61,.08);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--off-white); border: 1.5px solid transparent;
+      padding: 14px 16px; border-radius: 12px;
+      font-family: inherit; font-size: .94rem; color: var(--ink);
+      outline: none; transition: border-color .25s, background .25s; resize: none;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--teal); background: var(--white);
+    }
+    .form-group textarea { height: 120px; }
+    .btn-submit {
+      background: var(--navy); color: var(--white); border: none;
+      padding: 16px 32px; font-family: inherit; font-size: .9rem; font-weight: 600;
+      cursor: pointer; border-radius: 999px; transition: all .3s;
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-submit:hover { background: var(--teal); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(43,168,181,.35); }
+
+    /* ------------ FOOTER ------------ */
+    footer { background: var(--navy-deep); padding: 70px 48px 28px; color: rgba(255,255,255,.7); }
+    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 24px; }
+    .footer-brand .brand { margin-bottom: 18px; }
+    .footer-brand .brand-name { color: var(--white); }
+    .footer-brand p { font-size: .9rem; line-height: 1.75; color: rgba(255,255,255,.55); max-width: 320px; }
+    .footer-col h4 { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 18px; font-weight: 700; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { text-decoration: none; font-size: .9rem; color: rgba(255,255,255,.6); transition: color .25s; }
+    .footer-col ul li a:hover { color: var(--teal-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .footer-bottom p { font-size: .82rem; color: rgba(255,255,255,.4); }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: rgba(255,255,255,.6); transition: all .3s;
+    }
+    .social-link svg { width: 18px; height: 18px; }
+    .social-link:hover { border-color: var(--teal); color: var(--teal-light); background: rgba(43,168,181,.1); }
+
+    /* ------------ WHATSAPP FLOAT ------------ */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 26px; z-index: 300;
+      width: 60px; height: 60px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(37,211,102,.45);
+      text-decoration: none; animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform .3s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes waPulse { 0%,100% { box-shadow: 0 10px 28px rgba(37,211,102,.4); } 50% { box-shadow: 0 10px 44px rgba(37,211,102,.7); } }
+
+    /* ------------ REVEAL ------------ */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ------------ RESPONSIVE ------------ */
+    @media (max-width: 1060px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+      .hero-visual { justify-self: center; max-width: 420px; }
+      .sobre-grid { grid-template-columns: 1fr; gap: 80px; }
+      .sobre-img-wrap { max-width: 480px; margin: 0 auto; }
+      .contato-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .imoveis-grid { grid-template-columns: repeat(2, 1fr); }
+      .servicos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      nav { padding: 12px 16px; gap: 10px; }
+      nav.scrolled { padding: 10px 16px; }
+      .brand img { width: 52px; height: 52px; }
+      .brand-name { font-size: 1.05rem; }
+      .brand-sub { font-size: .58rem; letter-spacing: .18em; }
+      .nav-links {
+        position: fixed; top: 70px; right: 16px; left: 16px;
+        flex-direction: column; align-items: stretch; gap: 4px;
+        background: var(--white); padding: 14px;
+        border-radius: 18px; box-shadow: 0 14px 40px rgba(20,33,61,.18);
+        transform: translateY(-10px); opacity: 0; pointer-events: none;
+        transition: opacity .25s, transform .25s;
+      }
+      .nav-links.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+      .nav-links a { color: var(--ink) !important; padding: 12px 14px; border-radius: 12px; }
+      .nav-links .nav-cta { text-align: center; margin-top: 6px; }
+      .mobile-toggle { display: flex; }
+
+      .hero { padding: 100px 18px 60px; min-height: auto; }
+      .hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+      .hero-desc { font-size: .95rem; }
+      .hero-btns { width: 100%; }
+      .hero-btns .btn { flex: 1; justify-content: center; padding: 14px 18px; font-size: .85rem; }
+      .hero-visual { max-width: 300px; padding: 0 16px; }
+      .hero-visual .ring { inset: -8px; }
+      .hero-visual .badge-card { left: 4px; bottom: 12px; padding: 10px 12px; gap: 10px; }
+      .badge-card .ico { width: 36px; height: 36px; }
+      .badge-card .meta b { font-size: .82rem; }
+      .badge-card .meta span { font-size: .66rem; }
+      .hero-visual .float-card { right: 4px; top: 12px; padding: 8px 12px; }
+      .float-card span { font-size: .72rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin: -30px 14px 0; padding: 14px 8px; border-radius: 16px; gap: 4px; }
+      .stat { padding: 16px 10px; border-right: none; border-bottom: 1px solid var(--line); }
+      .stat:nth-child(3), .stat:nth-child(4) { border-bottom: none; }
+      .stat:nth-child(even) { border-right: none; }
+      .stat-num { font-size: 1.8rem; }
+
+      section { padding: 60px 18px; }
+      .section-title { font-size: clamp(1.6rem, 6vw, 2rem); }
+      .section-sub { font-size: .92rem; }
+      .card-body { padding: 18px 18px 20px; }
+      .card-price { font-size: 1.3rem; }
+      .feat { padding: 5px 10px; font-size: .74rem; }
+      .imoveis-header { flex-direction: column; align-items: flex-start; }
+      .filter-tabs { width: 100%; overflow-x: auto; }
+      .filter-tab { flex-shrink: 0; padding: 10px 18px; font-size: .78rem; }
+      .imoveis-grid { grid-template-columns: 1fr; gap: 20px; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .sobre-img-wrap .accent-card { right: 16px; bottom: -20px; padding: 18px 20px; }
+      .sobre-values { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contato-form { padding: 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .cta-banner { padding: 70px 20px; }
+      footer { padding: 50px 20px 24px; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-gallery { min-height: 280px; }
+      .modal-body { padding: 28px 24px; }
+      .wa-float { width: 54px; height: 54px; bottom: 18px; right: 18px; }
+      .wa-float svg { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <a href="#" class="brand">
+    <img src="assets/logo.png" alt="Mariani Imob">
+    <div class="brand-text">
+      <span class="brand-name">Mariani Imob</span>
+      <span class="brand-sub">Gestão Inteligente</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#imoveis">Imóveis</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">Valparaíso de Goiás · GO</span>
+      <h1>O imóvel certo para <span class="accent">cada momento</span> da sua vida</h1>
+      <p class="hero-desc">Compra, venda e locação com atendimento personalizado, transparência e gestão inteligente em cada etapa da sua negociação.</p>
+      <div class="hero-btns">
+        <a href="#imoveis" class="btn btn-primary">Ver imóveis <span class="arrow">→</span></a>
+        <a href="#contato" class="btn btn-ghost">Fale com a gente</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring"></div>
+      <div class="photo"></div>
+      <div class="float-card">
+        <span class="dot"></span>
+        <span>Atendimento online</span>
+      </div>
+      <div class="badge-card">
+        <div class="ico">★</div>
+        <div class="meta">
+          <b>100% satisfação</b>
+          <span>+300 famílias atendidas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal"><span class="stat-num">+300</span><span class="stat-label">Imóveis negociados</span></div>
+  <div class="stat reveal"><span class="stat-num">+10</span><span class="stat-label">Anos de experiência</span></div>
+  <div class="stat reveal"><span class="stat-num">100%</span><span class="stat-label">Clientes satisfeitos</span></div>
+  <div class="stat reveal"><span class="stat-num">1ª</span><span class="stat-label">Opção na região</span></div>
+</div>
+
+<!-- IMÓVEIS -->
+<section id="imoveis">
+  <div class="container">
+    <div class="imoveis-header">
+      <div>
+        <span class="section-tag">Portfólio</span>
+        <h2 class="section-title">Imóveis em <span class="accent">destaque</span></h2>
+        <p class="section-sub">Seleção atualizada de oportunidades em Valparaíso e região.</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="todos">Todos</button>
+        <button class="filter-tab" data-filter="venda">Venda</button>
+        <button class="filter-tab" data-filter="locacao">Locação</button>
+      </div>
+    </div>
+
+    <div class="imoveis-grid" id="imoveisGrid">
+      <div class="card reveal" data-tipo="venda"
+        data-title="Casa com Área de Lazer"
+        data-location="Valparaíso de Goiás – GO"
+        data-price="R$ 420.000"
+        data-tipo-label="Venda"
+        data-quartos="3" data-banheiros="2" data-area="180m²" data-vagas="2"
+        data-desc="Excelente casa com 3 quartos, sendo 1 suíte, ampla sala de estar e jantar, cozinha planejada, área de lazer com churrasqueira e piscina. Localização privilegiada, próxima a escolas, comércio e transporte público."
+        data-img="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Casa com Área de Lazer">
+          <span class="card-badge">Venda</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 420.000</div>
+          <p class="card-title">Casa ampla com área de lazer · Valparaíso de Goiás</p>
+          <div class="card-features">
+            <span class="feat"><strong>3</strong> quartos</span>
+            <span class="feat"><strong>2</strong> banh.</span>
+            <span class="feat"><strong>180m²</strong></span>
+            <span class="feat"><strong>2</strong> vagas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-tipo="venda"
+        data-title="Sobrado em Condomínio Fechado"
+        data-location="Valparaíso de Goiás – GO"
+        data-price="R$ 680.000"
+        data-tipo-label="Venda"
+        data-quartos="4" data-banheiros="3" data-area="260m²" data-vagas="3"
+        data-desc="Sobrado moderno de alto padrão em condomínio fechado com segurança 24h. 4 suítes, escritório, área gourmet completa, jardim e 3 vagas cobertas. Acabamentos refinados e localização nobre."
+        data-img="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Sobrado">
+          <span class="card-badge">Venda</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 680.000</div>
+          <p class="card-title">Sobrado moderno em condomínio fechado</p>
+          <div class="card-features">
+            <span class="feat"><strong>4</strong> quartos</span>
+            <span class="feat"><strong>3</strong> banh.</span>
+            <span class="feat"><strong>260m²</strong></span>
+            <span class="feat"><strong>3</strong> vagas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-tipo="locacao"
+        data-title="Apartamento 2 Quartos"
+        data-location="Centro · Valparaíso de Goiás – GO"
+        data-price='R$ 1.800 <small>/mês</small>'
+        data-tipo-label="Locação"
+        data-quartos="2" data-banheiros="1" data-area="68m²" data-vagas="1"
+        data-desc="Apartamento bem localizado no centro de Valparaíso, próximo ao comércio e transporte. 2 quartos com armários embutidos, sala, cozinha e área de serviço. 1 vaga de garagem coberta. Pronto para morar."
+        data-img="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="Apartamento">
+          <span class="card-badge locacao">Locação</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 1.800 <small>/mês</small></div>
+          <p class="card-title">Apartamento 2 quartos · Centro de Valparaíso</p>
+          <div class="card-features">
+            <span class="feat"><strong>2</strong> quartos</span>
+            <span class="feat"><strong>1</strong> banh.</span>
+            <span class="feat"><strong>68m²</strong></span>
+            <span class="feat"><strong>1</strong> vaga</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-tipo="venda"
+        data-title="Casa Térrea com Quintal"
+        data-location="Etapa A · Valparaíso de Goiás – GO"
+        data-price="R$ 290.000"
+        data-tipo-label="Venda"
+        data-quartos="3" data-banheiros="2" data-area="130m²" data-vagas="1"
+        data-desc="Casa térrea em ótimo estado, com 3 quartos, 2 banheiros, sala ampla, cozinha reformada e quintal espaçoso. Localizada na Etapa A, próxima a tudo. Documentação regularizada e pronta para transferência."
+        data-img="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="Casa Térrea">
+          <span class="card-badge">Venda</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 290.000</div>
+          <p class="card-title">Casa térrea com quintal · Etapa A</p>
+          <div class="card-features">
+            <span class="feat"><strong>3</strong> quartos</span>
+            <span class="feat"><strong>2</strong> banh.</span>
+            <span class="feat"><strong>130m²</strong></span>
+            <span class="feat"><strong>1</strong> vaga</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-tipo="locacao"
+        data-title="Kitnet Mobiliada"
+        data-location="Centro · Valparaíso de Goiás – GO"
+        data-price='R$ 950 <small>/mês</small>'
+        data-tipo-label="Locação"
+        data-quartos="1" data-banheiros="1" data-area="32m²" data-vagas=""
+        data-desc="Kitnet totalmente mobiliada, ideal para estudantes e profissionais. Inclui cama, guarda-roupa, sofá, mesa e todos os eletrodomésticos. Conta de água e condomínio inclusos no valor do aluguel."
+        data-img="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Kitnet">
+          <span class="card-badge locacao">Locação</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 950 <small>/mês</small></div>
+          <p class="card-title">Kitnet mobiliada · Centro</p>
+          <div class="card-features">
+            <span class="feat"><strong>1</strong> quarto</span>
+            <span class="feat"><strong>1</strong> banh.</span>
+            <span class="feat"><strong>32m²</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-tipo="venda"
+        data-title="Lote em Área Nobre"
+        data-location="Valparaíso de Goiás – GO"
+        data-price="R$ 95.000"
+        data-tipo-label="Venda"
+        data-quartos="" data-banheiros="" data-area="360m²" data-vagas=""
+        data-desc="Lote plano de 360m² em uma das regiões mais valorizadas de Valparaíso. Documentação completa e escriturada. Ótima oportunidade para construir sua casa ou realizar um investimento seguro na região."
+        data-img="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=85">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Lote">
+          <span class="card-badge">Venda</span>
+          <div class="card-overlay"><button class="card-view-btn" onclick="openModal(this.closest('.card'))">Ver detalhes →</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">R$ 95.000</div>
+          <p class="card-title">Lote plano em área nobre · 360m²</p>
+          <div class="card-features">
+            <span class="feat"><strong>360m²</strong> área</span>
+            <span class="feat"><strong>Escriturado</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imoveis-cta reveal">
+      <a href="#contato" class="btn btn-dark">Consultar mais opções <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-gallery">
+      <img id="modalImg" src="" alt="">
+      <span class="modal-gallery-badge" id="modalBadge"></span>
+    </div>
+    <div class="modal-body">
+      <span class="modal-location" id="modalLocation"></span>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-features" id="modalFeatures"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <a id="modalWa" href="https://wa.me/5561995056664" target="_blank" class="modal-wa">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.16 0 0 7.16 0 16c0 2.82.74 5.48 2.02 7.78L0 32l8.47-2A15.9 15.9 0 0 0 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm7.27 20.43c-.4-.2-2.36-1.16-2.72-1.3-.37-.13-.63-.2-.9.2-.27.4-1.03 1.3-1.27 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.97-1.18-1.06-1.98-2.36-2.22-2.76-.23-.4-.02-.62.18-.81.18-.18.4-.46.6-.7.2-.23.27-.4.4-.66.13-.27.07-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.78-.65-.67-.9-.69l-.76-.01c-.27 0-.7.1-1.06.5-.37.4-1.4 1.36-1.4 3.32s1.43 3.86 1.63 4.12c.2.27 2.81 4.3 6.81 6.02.95.4 1.7.65 2.27.84.96.3 1.83.26 2.51.16.77-.12 2.36-.97 2.69-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.26-.76-.46z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#contato" class="modal-contact" onclick="closeModalDirect()">Enviar mensagem</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-img-wrap reveal">
+      <div class="main-img"></div>
+      <div class="accent-card">
+        <div class="num">+10</div>
+        <div class="lbl">anos cuidando do patrimônio dos nossos clientes</div>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <span class="section-tag">Quem somos</span>
+      <h2 class="section-title">Mais que uma imobiliária, <span class="accent">um parceiro</span> de confiança</h2>
+      <p>A Mariani Imob nasceu da crença de que cada transação imobiliária é um marco na vida das pessoas. Por isso, oferecemos um atendimento que vai além — escutamos, entendemos e buscamos a solução ideal para cada cliente.</p>
+      <p>Atuando em Valparaíso de Goiás e região, temos profundo conhecimento do mercado local e das melhores oportunidades. Combinamos experiência, dedicação e ética em cada negociação.</p>
+      <div class="sobre-values">
+        <div class="value-pill">
+          <div class="vico">✓</div>
+          <div><strong>Transparência</strong><span>Sem letras miúdas</span></div>
+        </div>
+        <div class="value-pill">
+          <div class="vico">✓</div>
+          <div><strong>Agilidade</strong><span>Respostas no mesmo dia</span></div>
+        </div>
+        <div class="value-pill">
+          <div class="vico">✓</div>
+          <div><strong>Segurança jurídica</strong><span>Documentação revisada</span></div>
+        </div>
+        <div class="value-pill">
+          <div class="vico">✓</div>
+          <div><strong>Atendimento humano</strong><span>De pessoa para pessoa</span></div>
+        </div>
+      </div>
+      <a href="#contato" class="btn btn-primary">Fale com nossa equipe <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <span class="section-tag" style="color: var(--teal-light);">O que oferecemos</span>
+    <h2 class="section-title">Serviços <span class="accent">especializados</span></h2>
+    <p class="section-sub" style="color: rgba(255,255,255,.6);">Soluções completas para quem compra, vende, aluga ou investe.</p>
+    <div class="servicos-grid" style="margin-top: 50px;">
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2V11z"/></svg></div>
+        <h3>Compra e Venda</h3>
+        <p>Mediação completa do processo com avaliação de mercado, divulgação estratégica e suporte jurídico em toda a documentação.</p>
+      </div>
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><path d="M15 12h7M19 9v6"/></svg></div>
+        <h3>Locação</h3>
+        <p>Administração de imóveis para locação com seleção criteriosa de inquilinos, contratos seguros e gestão completa do período.</p>
+      </div>
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3>Avaliação de Imóveis</h3>
+        <p>Laudos técnicos e avaliações precisas com base no mercado regional, garantindo que você negocie pelo valor justo.</p>
+      </div>
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+        <h3>Assessoria Documental</h3>
+        <p>Suporte completo na regularização e organização de toda a documentação para uma negociação segura e sem imprevistos.</p>
+      </div>
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Consultoria de Investimentos</h3>
+        <p>Orientação especializada para quem deseja investir no mercado imobiliário com segurança e as melhores oportunidades da região.</p>
+      </div>
+      <div class="servico reveal">
+        <div class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+        <h3>Atendimento Personalizado</h3>
+        <p>Cada cliente recebe atenção exclusiva com acompanhamento próximo desde o primeiro contato até a entrega das chaves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <span class="section-tag">Anuncie conosco</span>
+    <h2 class="section-title">Quer vender ou alugar <span class="accent" style="color: rgba(255,255,255,.7);">seu imóvel?</span></h2>
+    <p>Cuidamos de cada etapa com atenção e profissionalismo. Você nos confia o seu bem, nós entregamos resultados.</p>
+    <a href="#contato" class="btn btn-primary">Cadastrar meu imóvel <span class="arrow">→</span></a>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <span class="section-tag">Entre em contato</span>
+    <h2 class="section-title">Fale com a <span class="accent">Mariani Imob</span></h2>
+    <p class="section-sub">Estamos prontos para te atender com agilidade. Escolha o canal que preferir.</p>
+    <div class="contato-grid">
+      <div class="contato-info reveal">
+        <div class="info-item">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="info-text"><strong>Endereço</strong><span>Quadra 10, Lote 41, Sala 104 – Etapa A<br>Valparaíso de Goiás – GO · CEP 72.876-030</span><a href="https://www.google.com/maps/search/?api=1&query=Quadra+10+Lote+41+Etapa+A+Valpara%C3%ADso+de+Goi%C3%A1s+GO+72876-030" target="_blank" rel="noopener" class="maps-link">Abrir no Google Maps <span class="arrow">→</span></a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <div class="info-text"><strong>WhatsApp</strong><span><a href="https://wa.me/5561995056664" target="_blank" style="color:inherit;text-decoration:none;">(61) 99505-6664</a></span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div class="info-text"><strong>E-mail</strong><span>contato@marianiimob.com.br</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="info-text"><strong>Atendimento</strong><span>Seg – Sex: 8h às 18h · Sáb: 8h às 12h</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contato-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome" required></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" placeholder="(61) 99505-6664"></div>
+          </div>
+          <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+          <div class="form-group">
+            <label>Interesse</label>
+            <select>
+              <option value="">Selecione...</option>
+              <option>Quero comprar um imóvel</option>
+              <option>Quero alugar um imóvel</option>
+              <option>Quero vender meu imóvel</option>
+              <option>Quero alugar meu imóvel</option>
+              <option>Avaliação de imóvel</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Mensagem</label><textarea placeholder="Conte mais sobre o que você precisa..."></textarea></div>
+          <button type="submit" class="btn-submit">Enviar mensagem <span class="arrow">→</span></button>
+        </form>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps?q=Quadra+10+Lote+41+Etapa+A+Valpara%C3%ADso+de+Goi%C3%A1s+GO+72876-030&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Quadra+10+Lote+41+Etapa+A+Valpara%C3%ADso+de+Goi%C3%A1s+GO+72876-030" target="_blank" rel="noopener" class="map-cta">
+        <div class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><strong>Como chegar</strong><span>Abrir no Google Maps</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="brand">
+          <img src="assets/logo.png" alt="Mariani Imob" style="filter: brightness(0) invert(1);">
+          <div class="brand-text">
+            <span class="brand-name">Mariani Imob</span>
+            <span class="brand-sub">Gestão Inteligente</span>
+          </div>
+        </a>
+        <p>Imobiliária especializada em Valparaíso de Goiás e região, com atendimento humano, transparente e focado em resultados para cada cliente.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#imoveis">Imóveis</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Compra e venda</a></li>
+          <li><a href="#servicos">Locação</a></li>
+          <li><a href="#servicos">Avaliação</a></li>
+          <li><a href="#servicos">Consultoria</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5561995056664" target="_blank">(61) 99505-6664</a></li>
+          <li><a href="#">contato@marianiimob.com.br</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Quadra+10+Lote+41+Etapa+A+Valpara%C3%ADso+de+Goi%C3%A1s+GO+72876-030" target="_blank" rel="noopener">Qd. 10, Lt. 41, Sala 104 – Etapa A</a></li>
+          <li><a href="#">Valparaíso de Goiás – GO</a></li>
+          <li><a href="#">CEP 72.876-030</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Mariani Imob · Todos os direitos reservados</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" class="social-link" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5 4.4 1.8.8 2.4.8 3.3.7.5-.1 1.7-.7 2-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg></a>
+        <a href="#" class="social-link" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9V14.9H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5561995056664?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20im%C3%B3veis%20da%20Mariani%20Imob." target="_blank" class="wa-float" title="WhatsApp Mariani Imob" aria-label="Falar no WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M16 0C7.164 0 0 7.164 0 16c0 2.824.736 5.476 2.023 7.781L0 32l8.469-2.004A15.93 15.93 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333a13.27 13.27 0 01-6.771-1.854l-.486-.289-5.026 1.189 1.23-4.891-.318-.503A13.27 13.27 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.271-9.904c-.398-.199-2.355-1.162-2.72-1.295-.365-.133-.631-.199-.897.199-.266.398-1.031 1.295-1.264 1.561-.233.266-.465.299-.863.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.057-1.983-2.363-2.215-2.761-.232-.398-.025-.613.175-.811.179-.178.398-.465.597-.698.199-.233.266-.398.398-.664.133-.266.066-.498-.033-.697-.1-.199-.897-2.162-1.229-2.96-.324-.778-.653-.673-.897-.685l-.764-.013c-.266 0-.697.1-1.062.498-.365.398-1.395 1.363-1.395 3.324s1.428 3.855 1.627 4.121c.199.266 2.811 4.291 6.813 6.019.952.411 1.695.657 2.274.841.955.304 1.824.261 2.511.158.766-.114 2.355-.963 2.688-1.893.333-.93.333-1.728.233-1.893-.099-.166-.365-.266-.763-.465z"/>
+  </svg>
+</a>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  function checkScroll() {
+    navbar.classList.add('scrolled');
+    navbar.classList.remove('transparent');
+  }
+  checkScroll();
+
+  // Mobile menu
+  const toggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    toggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Filters
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      document.querySelectorAll('.card').forEach(c => {
+        c.style.display = (f === 'todos' || c.dataset.tipo === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Modal
+  function openModal(card) {
+    const d = card.dataset;
+    const isLoc = d.tipoLabel === 'Locação';
+    document.getElementById('modalImg').src = d.img;
+    document.getElementById('modalImg').alt = d.title;
+    const badge = document.getElementById('modalBadge');
+    badge.textContent = d.tipoLabel;
+    badge.className = 'modal-gallery-badge' + (isLoc ? ' locacao' : '');
+    document.getElementById('modalLocation').textContent = d.location;
+    document.getElementById('modalTitle').textContent = d.title;
+    document.getElementById('modalPrice').innerHTML = d.price;
+    document.getElementById('modalDesc').textContent = d.desc;
+    const priceText = d.price.replace(/<[^>]*>/g, '').trim();
+    const msg = `Olá! Tenho interesse no imóvel "${d.title}" (${d.tipoLabel} · ${priceText}) localizado em ${d.location}. Poderia me passar mais informações?`;
+    document.getElementById('modalWa').href = 'https://wa.me/5561995056664?text=' + encodeURIComponent(msg);
+    const feats = [
+      { label: 'Quartos', val: d.quartos },
+      { label: 'Banheiros', val: d.banheiros },
+      { label: 'Área total', val: d.area },
+      { label: 'Vagas', val: d.vagas },
+    ];
+    document.getElementById('modalFeatures').innerHTML = feats
+      .filter(f => f.val && f.val.trim())
+      .map(f => `<div class="modal-feat"><span>${f.label}</span><strong>${f.val}</strong></div>`)
+      .join('');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
+  function closeModalDirect() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    const original = btn.innerHTML;
+    btn.innerHTML = 'Mensagem enviada ✓';
+    btn.style.background = '#22C55E';
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
